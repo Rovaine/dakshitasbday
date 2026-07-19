@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakshita and Aryan 💖</title>
+    <meta name="description" content="A special romantic birthday website for Dakshita from Aryan">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Background Canvases for Hearts, Roses & Tulips -->
+    <canvas id="particles-canvas"></canvas>
+    <canvas id="three-canvas"></canvas>
+
+    <!-- FLOATING CORNER MINI CHIBI WIDGET (SHOWN ON NON-JOURNEY TABS) -->
+    <div id="corner-chibi-mini-widget" class="corner-chibi-mini-widget hidden">
+        <img id="mini-chibi-img" class="mini-chibi-avatar" src="images/chibi_char_0.png" alt="Chibi Dakshita">
+        <div class="mini-speech-box">
+            <span id="mini-speech-text">Everything's perfect! 💖</span>
+        </div>
+        <div class="mini-temper-bar">
+            <div id="mini-temper-fill" class="mini-temper-fill"></div>
+        </div>
+        <button id="btn-feed-waffle-mini" class="btn-feed-waffle-mini">Feed Waffle 🧇</button>
+    </div>
+
+    <!-- ==========================================================================
+         1. LOCK SCREEN & COUNTDOWN
+         ========================================================================== -->
+    <div id="screen-lock" class="screen">
+        <div class="lock-card">
+            <div class="lock-header">
+                <span class="heart-icon">🔒</span>
+                <h1 class="lock-title">Dakshita & Aryan</h1>
+                <p class="lock-subtitle">Unlocks at 12:00 AM Midnight with Password</p>
+            </div>
+
+            <!-- Countdown Timer Grid -->
+            <div class="countdown-grid" id="lock-countdown">
+                <div class="countdown-box">
+                    <div class="val" id="cd-days">00</div>
+                    <div class="lbl">Days</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="val" id="cd-hours">00</div>
+                    <div class="lbl">Hours</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="val" id="cd-mins">00</div>
+                    <div class="lbl">Mins</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="val" id="cd-secs">00</div>
+                    <div class="lbl">Secs</div>
+                </div>
+            </div>
+
+            <!-- Password Form -->
+            <div class="password-form">
+                <div class="password-input-group">
+                    <input type="password" id="password-input" class="password-input" placeholder="Enter Secret Code (Hint: Anniversary)" maxlength="10">
+                </div>
+                <button id="btn-unlock" class="btn-primary">Unlock Experience 💖</button>
+                <div id="error-msg" class="error-message"></div>
+                <div id="dev-badge" class="dev-badge hidden">✨ Dev Mode Active (Timer Bypass On)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. CUTE ASSET LOADER
+         ========================================================================== -->
+    <div id="screen-loader" class="screen hidden">
+        <div class="loader-card">
+            <div style="font-size: 3.5rem; margin-bottom: 1rem;" class="heartbeat">🌹🌷💖</div>
+            <h2 style="font-family: var(--font-serif); color: var(--rose-gold); margin-bottom: 0.5rem;">Loading Memories</h2>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="loader-progress"></div>
+            </div>
+
+            <div class="loading-text" id="loading-text">Warming up waffles for Chibi Dakshita... 🧇</div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         3. MAIN DASHBOARD APP
+         ========================================================================== -->
+    <div id="screen-main" class="app-container hidden">
+        
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-brand">
+                <span style="font-size: 1.5rem;">💖</span>
+                <span class="title">Dakshita and Aryan</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="btn-audio-toggle" title="Toggle Romantic Music">🎵</button>
+                <button class="icon-btn" id="btn-cart-toggle" title="Coupon Cart">
+                    🎟️
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="journey">⏳ Our Journey</button>
+            <button class="tab-btn" data-tab="reasons">💌 23 Reasons</button>
+            <button class="tab-btn" data-tab="openwhen">🏺 Open When...</button>
+            <button class="tab-btn" data-tab="coupons">🎟️ Coupon Shop</button>
+            <button class="tab-btn" data-tab="playlist">🎵 Song Poem</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main style="flex: 1;">
+
+            <!-- ==========================================================================
+                 TAB 1: OUR JOURNEY & LIVE COUNTER & CENTERED CHIBI TEMPER METER
+                 ========================================================================== -->
+            <section id="view-journey" class="content-section tab-view">
+                <h2 class="section-title">Our Journey Together</h2>
+                <p class="section-subtitle">Every second since April 20th, 2024 has been a blessing with you</p>
+
+                <!-- Live Relationship Counter Hero -->
+                <div class="counter-card-hero">
+                    <h3 style="color: var(--text-card-secondary); font-weight: 500; font-size: 1.1rem;">We Have Been Together For:</h3>
+                    <div class="counter-grid">
+                        <div class="time-box">
+                            <div class="num" id="live-days">0</div>
+                            <div class="unit">Days</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="num" id="live-hours">00</div>
+                            <div class="unit">Hours</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="num" id="live-mins">00</div>
+                            <div class="unit">Minutes</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="num" id="live-secs">00</div>
+                            <div class="unit">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN CENTERED CHIBI TEMPER METER CARD WITH SPEECH BUBBLE DIALOG -->
+                <div class="main-temper-card">
+                    <div class="chibi-char-portrait">
+                        <img id="main-chibi-img" src="images/chibi_char_0.png" alt="Chibi Dakshita">
+                    </div>
+                    <div class="chibi-temper-content">
+                        <div class="speech-bubble">
+                            <div>
+                                <div id="speech-stage-title" class="speech-stage-title">0% Happy</div>
+                                <div id="speech-dialog-text" class="speech-dialog-text">Everything's perfect! 💖</div>
+                            </div>
+                            <span style="font-size: 1.5rem;">🧇</span>
+                        </div>
+                        <div class="main-temper-bar">
+                            <div id="main-temper-fill" class="main-temper-fill"></div>
+                        </div>
+                        <button id="btn-feed-waffle-main" class="btn-feed-waffle-main">
+                            <span>Feed Waffle 🧇</span>
+                            <span style="font-size: 0.85rem; opacity: 0.8; font-weight: normal;">(Cool Down Temper)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Romantic Statistics (Headline Removed per request) -->
+                <div class="stats-grid" id="stats-grid">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+                 TAB 2: 23 REASONS ENVELOPES
+                 ========================================================================== -->
+            <section id="view-reasons" class="content-section tab-view hidden">
+                <h2 class="section-title">23 Reasons Why I Love You</h2>
+                <p class="section-subtitle">Click on any envelope to unseal an authentic handwritten letter</p>
+
+                <div class="envelopes-grid" id="envelopes-grid">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+                 TAB 3: CLICKABLE GLASS JAR OF OPEN WHEN LETTERS
+                 ========================================================================== -->
+            <section id="view-openwhen" class="content-section tab-view hidden">
+                <h2 class="section-title">Jar of "Open When..." Letters</h2>
+                <p class="section-subtitle">Click the jar directly to draw a random handwritten letter, or pick one below!</p>
+
+                <div class="jar-container">
+                    <div class="glass-jar" id="interactive-jar">
+                        <div class="jar-note" style="--r: -12;">Beauty 🌹</div>
+                        <div class="jar-note" style="--r: 8;">Worth 🌟</div>
+                        <div class="jar-note" style="--r: -5;">Upset 😡</div>
+                        <div class="jar-note" style="--r: 15;">LDR Miss ✈️</div>
+                        <div class="jar-note" style="--r: -10;">Sleep 🌙</div>
+                        <div class="jar-note" style="--r: 6;">Down 🥺</div>
+                    </div>
+                </div>
+
+                <div class="letters-list-grid" id="letters-grid">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+                 TAB 4: COUPON STORE & CHECKOUT
+                 ========================================================================== -->
+            <section id="view-coupons" class="content-section tab-view hidden">
+                <h2 class="section-title">Birthday Favor Coupon Store</h2>
+                <p class="section-subtitle">Add coupons to your cart or create your own custom coupon!</p>
+
+                <div class="coupons-grid" id="coupons-grid">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+                 TAB 5: ELEGANT HINDI YOUTUBE POEM PLAYLIST WITH EMBEDDED LOOP PLAYER
+                 ========================================================================== -->
+            <section id="view-playlist" class="content-section tab-view hidden">
+                <div class="playlist-section-wrapper">
+                    <h2 class="section-title">Musical Song Poem</h2>
+                    <p class="section-subtitle">Read the song titles sequentially to hear my heart speak</p>
+
+                    <div class="playlist-header-box">
+                        <p style="color: var(--rose-gold); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem;">🎧 Our Playlist Player (Loops Automatically)</p>
+                        <p style="color: var(--text-card-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Listen to the entire Hindi song playlist directly below!</p>
+
+                        <!-- Embedded YouTube Playlist Player on Loop -->
+                        <div class="yt-playlist-embed-container">
+                            <iframe src="https://www.youtube.com/embed/videoseries?list=PLVZkyDt0zyfc&loop=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+
+                        <div style="margin-top: 1.2rem;">
+                            <a id="btn-yt-playlist" href="https://youtube.com/playlist?list=PLVZkyDt0zyfc" target="_blank" class="btn-primary" style="display: inline-block; text-decoration: none;">▶️ Open Playlist on YouTube App</a>
+                        </div>
+                    </div>
+
+                    <!-- Beautiful Centered Poem Card -->
+                    <div class="poem-container">
+                        <h3 style="font-family: var(--font-serif); color: var(--rose-gold); margin-bottom: 1.8rem; text-align: center; font-size: 1.6rem;">📜 Our Romantic Song Poem</h3>
+                        <div id="poem-lines">
+                            <!-- Populated via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Track List Grid -->
+                    <div class="tracks-grid-wrapper">
+                        <h3 style="font-family: var(--font-serif); color: #0f172a; margin-bottom: 1rem; text-align: center; font-size: 1.4rem;">🎧 Track List</h3>
+                        <div class="tracks-grid" id="tracks-grid">
+                            <!-- Populated via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- External Libraries & JavaScript Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
